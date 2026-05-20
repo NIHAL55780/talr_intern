@@ -12,6 +12,7 @@ A beginner-friendly full-stack starter: **Next.js** (App Router) in `frontend/` 
 ```
 frontend/     # Next.js + TypeScript + Tailwind
 backend/      # FastAPI
+userscript/   # Tampermonkey script for linkedin.com
 ```
 
 ## Install the frontend
@@ -62,10 +63,12 @@ uvicorn app.main:app --reload --port 8000
 - Health check: [http://127.0.0.1:8000/health](http://127.0.0.1:8000/health) → `{"status":"ok"}`
 - Interactive docs: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 
-## Next steps (when you are ready)
+## LinkedIn (Tampermonkey)
 
-1. Add a `POST` route in FastAPI for analysis (stub first, then real AI).
-2. Call that route from the Next.js page when **Analyze Post** is clicked.
-3. Render the JSON response in the results section.
+Use the script on the real LinkedIn site while the backend is running. See **[userscript/README.md](userscript/README.md)** for install steps.
 
-The backend already allows requests from `http://localhost:3000` (CORS) so the browser can talk to the API during development.
+1. Install [Tampermonkey](https://www.tampermonkey.net/).
+2. Create a new script and paste `userscript/linkedin-analyzer.user.js`.
+3. Open [linkedin.com/feed](https://www.linkedin.com/feed/) → click **Analyze post** on a card.
+
+The backend allows `http://localhost:3000` (web app) and `https://www.linkedin.com` (userscript) during development.

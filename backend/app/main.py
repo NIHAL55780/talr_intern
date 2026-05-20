@@ -23,6 +23,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        # Tampermonkey / page fetch from linkedin.com (if not using GM_xmlhttpRequest)
+        "https://www.linkedin.com",
     ],
     allow_origin_regex=r"^http://(localhost|127\.0\.0\.1)(:\d+)?$",
     allow_credentials=False,
