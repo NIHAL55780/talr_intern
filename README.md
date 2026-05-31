@@ -10,8 +10,9 @@ A beginner-friendly full-stack starter: **Next.js** (App Router) in `frontend/` 
 ## Project layout
 
 ```
-frontend/     # Next.js + TypeScript + Tailwind
-backend/      # FastAPI
+frontend/         # Next.js + TypeScript + Tailwind
+backend/          # FastAPI
+marketing-agent/  # Talr marketing agent (Vite + React) with local explainer video pipeline
 ```
 
 ## Install the frontend
@@ -69,3 +70,18 @@ uvicorn app.main:app --reload --port 8000
 3. Render the JSON response in the results section.
 
 The backend already allows requests from `http://localhost:3000` (CORS) so the browser can talk to the API during development.
+
+## Marketing agent (local explainer video)
+
+From the `marketing-agent` folder:
+
+```bash
+cd marketing-agent
+npm install
+cp .env.example .env   # add VITE_GROQ_API_KEY, VITE_PEXELS_API_KEY, etc.
+npm run dev
+```
+
+Open the URL Vite prints (usually [http://localhost:5173](http://localhost:5173)). Edge TTS and FFmpeg rendering run via the Vite dev server middleware — **FFmpeg must be on your PATH** for MP4 export (`VITE_VIDEO_RENDER=auto`).
+
+See `marketing-agent/.env.example` for configuration options.

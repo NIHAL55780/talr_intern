@@ -1,6 +1,10 @@
 # Dependencies
 node_modules/
 frontend/node_modules/
+marketing-agent/node_modules/
+
+# Vite
+marketing-agent/dist/
 
 # Python
 backend/.venv/
